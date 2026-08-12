@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-fb5f49b4-09f5-4f6b-8133-137b05c98bc5/styles.css">
+<script src="_ds/organic-fb5f49b4-09f5-4f6b-8133-137b05c98bc5/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:var(--color-bg);font-family:var(--font-body);color:var(--color-text)}
+a{color:var(--color-accent-700)}a:hover{color:var(--color-accent-800)}
+button{font-family:var(--font-body);cursor:pointer}
+input,textarea{font-family:var(--font-body)}
+*:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.vk-scroll{overflow-y:auto}
+.vk-scroll::-webkit-scrollbar{width:8px}
+.vk-scroll::-webkit-scrollbar-thumb{background:var(--color-neutral-300);border-radius:999px}
+@keyframes vkUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes vkPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes vkBlink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes vkSpin{to{transform:rotate(360deg)}}
+@keyframes vkBreathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+@keyframes vkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<header style="flex:none;display:flex;align-items:center;gap:14px;padding:20px 48px;border-bottom:1px solid var(--color-divider);background:var(--color-bg);position:sticky;top:0;z-index:20">
+  <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:12px;border:none;background:transparent;padding:0">
+    <span style="position:relative;width:40px;height:40px;display:block">
+      <span style="position:absolute;inset:0;border-radius:999px;background:var(--color-accent-200);animation:vkBreathe 4.2s ease-in-out infinite"></span>
+      <span style="position:absolute;inset:0;display:block;animation:vkSpin 9s linear infinite">
+        <span style="position:absolute;top:-2px;left:16px;width:8px;height:8px;border-radius:999px;background:var(--color-accent);display:block"></span>
+        <span style="position:absolute;bottom:1px;left:2px;width:6px;height:6px;border-radius:999px;background:var(--color-accent-2-500);display:block"></span>
+      </span>
+      <span style="position:absolute;inset:8px;border-radius:999px;background:var(--color-accent);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-heading);font-size:14px">V</span>
+    </span>
+    <span style="font-family:var(--font-heading);font-size:22px;color:var(--color-text)">Vokate</span>
+  </button>
+  <div style="flex:1"></div>
+  <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+        <button onClick="{{ n.pick }}" style="border:1px solid {{ n.border }};background:{{ n.bg }};color:{{ n.color }};border-radius:999px;font-size:14px;padding:9px 18px;white-space:nowrap">{{ n.label }}</button>
+      </sc-for>
+      <div style="width:1px;height:26px;background:var(--color-divider);margin:0 8px"></div>
+      <div style="display:flex;align-items:center;gap:9px">
+        <span style="width:32px;height:32px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:14px">{{ userInitial }}</span>
+        <span style="font-size:14px">{{ userName }}</span>
+      </div>
+      <button onClick="{{ saveAndExit }}" style="border:1px solid var(--color-neutral-400);background:transparent;color:var(--color-neutral-800);border-radius:999px;font-size:13.5px;padding:9px 16px;white-space:nowrap" style-hover="border-color:var(--color-accent);color:var(--color-accent-700)">Save &amp; sign out</button>
+    </div>
+  </sc-if>
+</header>
+
+<main style="flex:1;display:flex;flex-direction:column;min-height:0">
+
+<sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1">
+  <section style="position:relative;overflow:hidden;padding:80px 48px 90px">
+    <div style="position:absolute;top:-140px;right:-100px;width:520px;height:520px;border-radius:999px;background:var(--color-accent-200)"></div>
+    <div style="position:absolute;bottom:-180px;right:280px;width:340px;height:340px;border-radius:999px;background:var(--color-accent-2-200)"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center">
+      <div>
+        <span style="display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 15px;border-radius:999px;background:#fff;border:1px solid var(--color-neutral-300);color:var(--color-neutral-700);margin-bottom:26px">Vocation, plus an advocate</span>
+        <h1 style="font-size:76px;line-height:.98;margin:0 0 22px;max-width:14ch;text-wrap:pretty">Your behaviour already knows the answer.</h1>
+        <p style="font-size:19px;line-height:1.55;color:var(--color-neutral-800);margin:0 0 16px;max-width:52ch">Fourteen short scenarios, no aptitude test. Vokate reads how you actually behave, maps it against what 858 occupations really demand, and then argues your case.</p>
+        <p style="font-size:15px;line-height:1.55;color:var(--color-neutral-700);margin:0 0 34px;max-width:50ch">Built for people in their twenties who are tired of being told to follow their passion.</p>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button onClick="{{ start }}" style="border:none;border-radius:999px;background:var(--color-accent);color:#fff;font-family:var(--font-heading);font-size:17px;padding:17px 34px;box-shadow:var(--shadow-md)" style-hover="background:var(--color-accent-600)">{{ startLabel }}</button>
+          <span style="font-size:14px;color:var(--color-neutral-700)">Four minutes. No sign-up wall.</span>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;justify-content:center">
+        <div style="position:relative;width:280px;height:280px">
+          <div style="position:absolute;inset:0;border-radius:999px;background:var(--color-accent-200);animation:vkBreathe 5s ease-in-out infinite"></div>
+          <div style="position:absolute;inset:0;animation:vkSpin 16s linear infinite">
+            <div style="position:absolute;top:-14px;left:126px;width:38px;height:38px;border-radius:999px;background:var(--color-accent)"></div>
+            <div style="position:absolute;bottom:12px;left:14px;width:26px;height:26px;border-radius:999px;background:var(--color-accent-2-500)"></div>
+            <div style="position:absolute;bottom:34px;right:-6px;width:18px;height:18px;border-radius:999px;background:var(--color-accent-600)"></div>
+          </div>
+          <div style="position:absolute;inset:56px;border-radius:999px;background:var(--color-accent-900);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-heading);font-size:62px;animation:vkFloat 4s ease-in-out infinite">V</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ hasProfiles }}" hint-placeholder-val="{{ false }}">
+    <section style="padding:0 48px 60px">
+      <div style="max-width:1180px;margin:0 auto">
+        <p style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin:0 0 14px">Profiles on this browser</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+          <sc-for list="{{ profiles }}" as="p" hint-placeholder-count="2">
+            <button onClick="{{ p.open }}" style="display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:24px;border:1px solid var(--color-neutral-300);background:#fff;box-shadow:var(--shadow-sm)" style-hover="border-color:var(--color-accent)">
+              <span style="flex:none;width:46px;height:46px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px">{{ p.initial }}</span>
+              <span style="flex:1">
+                <span style="display:block;font-size:17px;color:var(--color-text)">{{ p.name }}</span>
+                <span style="display:block;font-size:13px;color:var(--color-neutral-600);margin-top:3px">{{ p.meta }}</span>
+              </span>
+              <span style="font-size:14px;color:var(--color-accent-700)">Open</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section style="padding:56px 48px 90px;border-top:1px solid var(--color-divider)">
+    <div style="max-width:1180px;margin:0 auto">
+      <h2 style="font-size:38px;margin:0 0 34px">How it differs</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px">
+        <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="4">
+          <div style="padding:26px;border-radius:26px;background:#fff;border:1px solid var(--color-neutral-300)">
+            <div style="width:44px;height:44px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:17px;margin-bottom:16px">{{ p.n }}</div>
+            <h3 style="font-size:20px;margin:0 0 8px;line-height:1.2">{{ p.title }}</h3>
+            <p style="font-size:14.5px;line-height:1.5;color:var(--color-neutral-700);margin:0 0 10px">{{ p.body }}</p>
+            <p style="font-size:13px;line-height:1.45;color:var(--color-neutral-600);margin:0">Instead of: {{ p.old }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOnboard }}" hint-placeholder-val="{{ false }}">
+<div class="vk-scroll" style="flex:1;display:flex;align-items:center;justify-content:center;padding:60px 48px">
+  <div style="width:100%;max-width:560px;animation:vkUp .4s ease both">
+    <h2 style="font-size:46px;margin:0 0 10px">First, the basics</h2>
+    <p style="font-size:16px;color:var(--color-neutral-700);margin:0 0 34px">Two things, so the advice sounds like it's for you.</p>
+    <label style="display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-700);margin-bottom:9px">What should we call you?</label>
+    <input value="{{ nameVal }}" onChange="{{ onName }}" placeholder="Your name" style="width:100%;height:54px;border-radius:999px;border:1px solid var(--color-neutral-300);background:#fff;padding:0 22px;font-size:16px;color:var(--color-text);margin-bottom:30px;box-sizing:border-box"></input>
+    <label style="display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-700);margin-bottom:11px">Where are you right now?</label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:34px">
+      <sc-for list="{{ stages }}" as="s" hint-placeholder-count="4">
+        <button onClick="{{ s.pick }}" style="text-align:left;padding:17px 20px;border-radius:22px;border:1.5px solid {{ s.border }};background:{{ s.bg }};font-size:15.5px;color:var(--color-text)" style-hover="border-color:var(--color-accent)">{{ s.label }}</button>
+      </sc-for>
+    </div>
+    <button onClick="{{ toQuiz }}" style="border:none;border-radius:999px;background:var(--color-accent);color:#fff;font-family:var(--font-heading);font-size:17px;padding:17px 36px" style-hover="background:var(--color-accent-600)">Begin the scenarios</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+<div class="vk-scroll" style="flex:1;padding:44px 48px 60px">
+  <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:56px;align-items:start">
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:10px">
+        <div style="flex:1;height:8px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden">
+          <div style="height:100%;border-radius:999px;background:var(--color-accent);width:{{ progressPct }};transition:width .45s cubic-bezier(.2,.8,.2,1)"></div>
+        </div>
+        <span style="font-size:13.5px;color:var(--color-neutral-700);font-variant-numeric:tabular-nums">{{ progressLabel }}</span>
+      </div>
+      <div style="height:28px;margin-bottom:14px">
+        <sc-if value="{{ isAdaptive }}" hint-placeholder-val="{{ false }}">
+          <span style="display:inline-block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:6px 13px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800)">Follow-up · {{ adaptiveTrait }}</span>
+        </sc-if>
+      </div>
+      <div key="{{ cardKey }}" style="animation:vkUp .38s ease both">
+        <p style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin:0 0 12px">{{ cardContext }}</p>
+        <h3 style="font-size:42px;line-height:1.1;margin:0 0 30px;max-width:20ch;text-wrap:pretty">{{ cardPrompt }}</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <sc-for list="{{ cardOptions }}" as="o" hint-placeholder-count="2">
+            <button onClick="{{ o.pick }}" style="text-align:left;padding:26px;border-radius:28px;border:1.5px solid var(--color-neutral-300);background:#fff;box-shadow:var(--shadow-sm);min-height:150px;display:flex;flex-direction:column;justify-content:flex-end" style-hover="border-color:var(--color-accent);background:var(--color-accent-100)">
+              <span style="display:block;font-size:19px;line-height:1.3;color:var(--color-text);margin-bottom:8px">{{ o.label }}</span>
+              <span style="display:block;font-size:14px;line-height:1.45;color:var(--color-neutral-600)">{{ o.sub }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="border-radius:28px;background:#fff;border:1px solid var(--color-neutral-300);padding:24px;position:sticky;top:110px">
+      <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin:0 0 16px">Reading so far</p>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <sc-for list="{{ liveMeters }}" as="m" hint-placeholder-count="5">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
+              <span style="color:var(--color-neutral-800)">{{ m.name }}</span>
+              <span style="color:var(--color-neutral-600);font-variant-numeric:tabular-nums">{{ m.v }}</span>
+            </div>
+            <div style="height:7px;border-radius:999px;background:var(--color-neutral-200);overflow:hidden">
+              <div style="height:100%;border-radius:999px;background:{{ m.color }};width:{{ m.w }};transition:width .5s cubic-bezier(.2,.8,.2,1)"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size:12.5px;line-height:1.45;color:var(--color-neutral-600);margin:18px 0 0">Sixteen work styles from the O*NET database. These five are moving most.</p>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReveal }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ nextReveal }}" style="flex:1;display:flex;align-items:center;padding:60px 48px;position:relative;overflow:hidden;background:var(--color-accent-900);color:var(--color-neutral-100);cursor:pointer">
+  <div style="position:absolute;top:-160px;left:-120px;width:560px;height:560px;border-radius:999px;background:var(--color-accent-800)"></div>
+  <div style="position:absolute;bottom:-200px;right:-60px;width:420px;height:420px;border-radius:999px;background:var(--color-accent-800)"></div>
+  <div style="position:relative;max-width:1080px;margin:0 auto;width:100%">
+    <div key="{{ revealKey }}" style="animation:vkPop .5s ease both;max-width:800px">
+      <p style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-300);margin:0 0 20px">{{ revealKicker }}</p>
+      <h2 style="font-size:78px;line-height:1.02;margin:0 0 22px;color:#fff;text-wrap:pretty">{{ revealTitle }}</h2>
+      <p style="font-size:20px;line-height:1.5;color:var(--color-accent-200);margin:0;max-width:56ch">{{ revealBody }}</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;margin-top:52px">
+      <span style="font-size:14px;color:#fff;border:1px solid var(--color-accent-600);border-radius:999px;padding:11px 24px">Click to continue</span>
+      <span style="font-size:13.5px;color:var(--color-accent-300)">{{ revealCount }}</span>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0">
+
+  <sc-if value="{{ tabHome }}" hint-placeholder-val="{{ true }}">
+  <div class="vk-scroll" style="flex:1;padding:44px 48px 70px">
+    <div style="max-width:1180px;margin:0 auto">
+      <p style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin:0 0 6px">{{ greeting }}</p>
+      <h2 style="font-size:46px;margin:0 0 30px">{{ userName }}</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start">
+        <div style="border-radius:32px;background:var(--color-accent-900);color:#fff;padding:34px;position:relative;overflow:hidden">
+          <div style="position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:999px;background:var(--color-accent-800)"></div>
+          <div style="position:relative">
+            <p style="font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--color-accent-300);margin:0 0 12px">Strongest match</p>
+            <h3 style="font-size:40px;margin:0 0 8px;color:#fff;line-height:1.05">{{ topTitle }}</h3>
+            <p style="font-size:15px;color:var(--color-accent-200);margin:0 0 22px">{{ topIndustry }}</p>
+            <div style="display:flex;align-items:flex-end;gap:12px;margin-bottom:26px">
+              <span style="font-family:var(--font-heading);font-size:62px;line-height:1;color:#fff">{{ topFit }}</span>
+              <span style="font-size:14.5px;color:var(--color-accent-300);padding-bottom:9px">fit · {{ topConfidence }} confidence</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button onClick="{{ openTop }}" style="border:none;border-radius:999px;background:#fff;color:var(--color-accent-800);font-family:var(--font-heading);font-size:15px;padding:13px 24px" style-hover="background:var(--color-accent-100)">See why</button>
+              <button onClick="{{ simTop }}" style="border:1px solid var(--color-accent-600);border-radius:999px;background:transparent;color:#fff;font-size:15px;padding:13px 24px" style-hover="background:var(--color-accent-800)">Run a day in this life</button>
+            </div>
+          </div>
+        </div>
+        <div style="border-radius:32px;background:#fff;border:1px solid var(--color-neutral-300);padding:30px">
+          <h4 style="font-size:22px;margin:0 0 4px">Your trait profile</h4>
+          <p style="font-size:13.5px;color:var(--color-neutral-600);margin:0 0 20px">Scored out of 5 against the O*NET work styles.</p>
+          <div style="display:flex;flex-direction:column;gap:13px">
+            <sc-for list="{{ profileMeters }}" as="m" hint-placeholder-count="8">
+              <div style="display:flex;align-items:center;gap:14px">
+                <span style="width:150px;font-size:13.5px;color:var(--color-neutral-800)">{{ m.name }}</span>
+                <div style="flex:1;height:8px;border-radius:999px;background:var(--color-neutral-200);overflow:hidden">
+                  <div style="height:100%;border-radius:999px;background:{{ m.color }};width:{{ m.w }}"></div>
+                </div>
+                <span style="width:30px;text-align:right;font-size:13px;color:var(--color-neutral-600);font-variant-numeric:tabular-nums">{{ m.v }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{ retake }}" style="margin-top:24px;border:1.5px solid var(--color-neutral-400);border-radius:999px;background:transparent;font-size:14px;color:var(--color-neutral-800);padding:11px 22px" style-hover="border-color:var(--color-accent);color:var(--color-accent-700)">Retake the scenarios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ tabMatches }}" hint-placeholder-val="{{ false }}">
+  <div class="vk-scroll" style="flex:1;padding:44px 48px 70px">
+    <div style="max-width:1180px;margin:0 auto">
+      <h2 style="font-size:46px;margin:0 0 8px">Matches</h2>
+      <p style="font-size:16px;color:var(--color-neutral-700);margin:0 0 24px;max-width:64ch;line-height:1.5">Ranked by how your trait profile lines up with what these occupations actually demand. A signal, not a verdict.</p>
+      <div style="display:flex;gap:9px;margin-bottom:24px;flex-wrap:wrap">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+          <button onClick="{{ f.pick }}" style="font-size:14px;padding:10px 20px;border-radius:999px;border:1px solid {{ f.border }};background:{{ f.bg }};color:{{ f.color }}">{{ f.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px">
+        <sc-for list="{{ matches }}" as="c" hint-placeholder-count="6">
+          <button onClick="{{ c.open }}" style="text-align:left;padding:24px;border-radius:28px;border:1px solid var(--color-neutral-300);background:#fff;box-shadow:var(--shadow-sm)" style-hover="border-color:var(--color-accent)">
+            <span style="display:flex;align-items:flex-start;gap:15px;margin-bottom:16px">
+              <span style="flex:none;width:48px;height:48px;border-radius:999px;background:{{ c.monoBg }};color:{{ c.monoFg }};display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:17px">{{ c.mono }}</span>
+              <span style="flex:1">
+                <span style="display:block;font-family:var(--font-heading);font-size:22px;line-height:1.2;color:var(--color-text)">{{ c.title }}</span>
+                <span style="display:block;font-size:13px;color:var(--color-neutral-600);margin-top:4px">{{ c.industry }}</span>
+              </span>
+              <span style="flex:none;text-align:right">
+                <span style="display:block;font-family:var(--font-heading);font-size:26px;color:var(--color-accent-700)">{{ c.fit }}</span>
+                <span style="display:block;font-size:11.5px;color:var(--color-neutral-600)">{{ c.confidence }}</span>
+              </span>
+            </span>
+            <span style="display:block;height:8px;border-radius:999px;background:var(--color-neutral-200);overflow:hidden;margin-bottom:14px">
+              <span style="display:block;height:100%;border-radius:999px;background:var(--color-accent);width:{{ c.fitW }}"></span>
+            </span>
+            <span style="display:flex;gap:7px;flex-wrap:wrap">
+              <sc-for list="{{ c.tags }}" as="t" hint-placeholder-count="3">
+                <span style="font-size:12px;padding:6px 13px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800)">{{ t }}</span>
+              </sc-for>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ tabPlan }}" hint-placeholder-val="{{ false }}">
+  <div class="vk-scroll" style="flex:1;padding:44px 48px 70px">
+    <div style="max-width:1180px;margin:0 auto">
+      <h2 style="font-size:46px;margin:0 0 8px">Your plan</h2>
+      <p style="font-size:16px;color:var(--color-neutral-700);margin:0 0 30px">Everything here saves under {{ userName }}.</p>
+      <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start">
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px">
+            <h4 style="font-size:24px;margin:0">Action path</h4>
+            <span style="font-size:13.5px;color:var(--color-neutral-600)">{{ actionsDone }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <sc-for list="{{ actions }}" as="a" hint-placeholder-count="4">
+              <button onClick="{{ a.toggle }}" style="display:flex;align-items:flex-start;gap:15px;text-align:left;padding:20px 22px;border-radius:24px;border:1px solid var(--color-neutral-300);background:{{ a.bg }}" style-hover="border-color:var(--color-accent)">
+                <span style="flex:none;width:24px;height:24px;border-radius:999px;border:1.5px solid {{ a.ring }};background:{{ a.dot }};display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;margin-top:1px">{{ a.mark }}</span>
+                <span style="flex:1">
+                  <span style="display:block;font-size:16px;line-height:1.35;color:var(--color-text);text-decoration:{{ a.strike }}">{{ a.label }}</span>
+                  <span style="display:block;font-size:13.5px;color:var(--color-neutral-600);margin-top:4px">{{ a.meta }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:24px;margin:0 0 14px">Saved careers</h4>
+          <sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:26px">
+              <sc-for list="{{ savedList }}" as="c" hint-placeholder-count="2">
+                <button onClick="{{ c.open }}" style="display:flex;align-items:center;gap:15px;text-align:left;padding:18px 20px;border-radius:24px;border:1px solid var(--color-neutral-300);background:#fff" style-hover="border-color:var(--color-accent)">
+                  <span style="flex:none;width:42px;height:42px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:15px">{{ c.mono }}</span>
+                  <span style="flex:1;font-size:16.5px">{{ c.title }}</span>
+                  <span style="font-size:16px;color:var(--color-accent-700);font-family:var(--font-heading)">{{ c.fit }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noSaved }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:15px;color:var(--color-neutral-600);margin:0 0 26px;line-height:1.5">Nothing saved yet. Open a match and keep the ones worth a second look.</p>
+          </sc-if>
+          <div style="border-radius:26px;background:var(--color-accent-2-100);border:1px solid var(--color-accent-2-300);padding:24px">
+            <h4 style="font-size:19px;margin:0 0 8px">Done for now?</h4>
+            <p style="font-size:14.5px;line-height:1.5;color:var(--color-neutral-800);margin:0 0 18px">We'll keep your profile, matches and plan under {{ userName }}. Anyone else can start fresh from the Vokate home page.</p>
+            <button onClick="{{ saveAndExit }}" style="border:none;border-radius:999px;background:var(--color-accent);color:#fff;font-family:var(--font-heading);font-size:15.5px;padding:14px 26px" style-hover="background:var(--color-accent-600)">Save and sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ tabSim }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+    <sc-if value="{{ simIdle }}" hint-placeholder-val="{{ true }}">
+      <div class="vk-scroll" style="flex:1;padding:44px 48px 70px">
+        <div style="max-width:1180px;margin:0 auto">
+          <h2 style="font-size:46px;margin:0 0 8px">A day in the life</h2>
+          <p style="font-size:16px;color:var(--color-neutral-700);line-height:1.5;margin:0 0 30px;max-width:62ch">You play the junior. Your manager plays out a real Tuesday. How you handle it moves the fit score.</p>
+          <p style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin:0 0 12px">Pick a role to step into</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">
+            <sc-for list="{{ simChoices }}" as="c" hint-placeholder-count="4">
+              <button onClick="{{ c.run }}" style="display:flex;align-items:center;gap:15px;text-align:left;padding:22px;border-radius:26px;border:1px solid var(--color-neutral-300);background:#fff" style-hover="border-color:var(--color-accent);background:var(--color-accent-100)">
+                <span style="flex:none;width:46px;height:46px;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:16px">{{ c.mono }}</span>
+                <span style="flex:1">
+                  <span style="display:block;font-size:17.5px;color:var(--color-text)">{{ c.title }}</span>
+                  <span style="display:block;font-size:13.5px;color:var(--color-neutral-600);margin-top:3px">{{ c.manager }}</span>
+                </span>
+                <span style="font-size:14px;color:var(--color-accent-700)">Run</span>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasSimHistory }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:36px">
+              <p style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600);margin:0 0 12px">Days you've run</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:11px">
+                <sc-for list="{{ simHistory }}" as="h" hint-placeholder-count="1">
+                  <div style="padding:18px 20px;border-radius:22px;background:var(--color-accent-2-100);border:1px solid var(--color-accent-2-300)">
+                    <span style="display:block;font-size:16px;margin-bottom:4px">{{ h.title }}</span>
+                    <span style="display:block;font-size:13.5px;color:var(--color-neutral-700)">{{ h.note }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ simRunning }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;min-height:0;max-width:900px;width:100%;margin:0 auto;padding:0 24px">
+        <div style="padding:22px 0 14px;border-bottom:1px solid var(--color-divider);display:flex;align-items:center;gap:16px">
+          <button onClick="{{ endSim }}" style="border:1px solid var(--color-neutral-400);background:transparent;border-radius:999px;font-size:13.5px;color:var(--color-neutral-800);padding:9px 18px">Leave</button>
+          <div style="flex:1">
+            <div style="font-family:var(--font-heading);font-size:20px">{{ simTitle }}</div>
+            <div style="font-size:13px;color:var(--color-neutral-600)">{{ simSubtitle }} · with {{ simManager }}</div>
+          </div>
+          <button onClick="{{ finishSim }}" style="border:none;background:var(--color-accent);color:#fff;border-radius:999px;font-size:14px;padding:11px 20px" style-hover="background:var(--color-accent-600)">Wrap up &amp; debrief</button>
+        </div>
+        <div class="vk-scroll" ref="{{ simScrollRef }}" style="flex:1;padding:22px 4px 14px;display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ simMessages }}" as="m" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:{{ m.justify }}">
+              <div style="max-width:74%;padding:16px 20px;border-radius:24px;background:{{ m.bg }};color:{{ m.fg }};font-size:15.5px;line-height:1.5;white-space:pre-wrap;border:1px solid {{ m.border }}">{{ m.text }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ simBusy }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:6px;padding:6px 8px">
+              <span style="width:8px;height:8px;border-radius:999px;background:var(--color-neutral-500);animation:vkBlink 1.2s infinite"></span>
+              <span style="width:8px;height:8px;border-radius:999px;background:var(--color-neutral-500);animation:vkBlink 1.2s .2s infinite"></span>
+              <span style="width:8px;height:8px;border-radius:999px;background:var(--color-neutral-500);animation:vkBlink 1.2s .4s infinite"></span>
+            </div>
+          </sc-if>
+        </div>
+        <div style="padding:14px 0 26px;display:flex;gap:11px;align-items:center">
+          <input value="{{ simInput }}" onChange="{{ onSimInput }}" onKeyDown="{{ onSimKey }}" placeholder="How do you respond?" style="flex:1;height:52px;border-radius:999px;border:1px solid var(--color-neutral-300);background:#fff;padding:0 22px;font-size:15.5px;box-sizing:border-box"></input>
+          <button onClick="{{ sendSim }}" style="flex:none;width:52px;height:52px;border-radius:999px;border:none;background:var(--color-accent);color:#fff;font-size:19px">↑</button>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ tabChat }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0;max-width:900px;width:100%;margin:0 auto;padding:0 24px">
+    <div style="padding:22px 0 14px;border-bottom:1px solid var(--color-divider);display:flex;align-items:center;gap:13px">
+      <div style="width:42px;height:42px;border-radius:999px;background:var(--color-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px">V</div>
+      <div>
+        <div style="font-family:var(--font-heading);font-size:20px">Your advocate</div>
+        <div style="font-size:13px;color:var(--color-neutral-600)">{{ advisorStatus }}</div>
+      </div>
+    </div>
+    <div class="vk-scroll" ref="{{ chatScrollRef }}" style="flex:1;padding:22px 4px 14px;display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{ chatMessages }}" as="m" hint-placeholder-count="2">
+        <div style="display:flex;justify-content:{{ m.justify }}">
+          <div style="max-width:74%;padding:16px 20px;border-radius:24px;background:{{ m.bg }};color:{{ m.fg }};font-size:15.5px;line-height:1.5;white-space:pre-wrap;border:1px solid {{ m.border }}">{{ m.text }}</div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ chatBusy }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:6px;padding:6px 8px">
+          <span style="width:8px;height:8px;border-radius:999px;background:var(--color-neutral-500);animation:vkBlink 1.2s infinite"></span>
+          <span style="width:8px;height:8px;border-radius:999px;background:var(--color-neutral-500);animation:vkBlink 1.2s .2s infinite"></span>
+          <span style="width:8px;height:8px;border-radius:999px;background:var(--color-neutral-500);animation:vkBlink 1.2s .4s infinite"></span>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;padding:0 0 12px">
+      <sc-for list="{{ chatSuggestions }}" as="s" hint-placeholder-count="3">
+        <button onClick="{{ s.pick }}" style="font-size:13.5px;padding:10px 18px;border-radius:999px;border:1px solid var(--color-neutral-300);background:#fff;color:var(--color-neutral-800)" style-hover="border-color:var(--color-accent)">{{ s.label }}</button>
+      </sc-for>
+    </div>
+    <div style="padding:0 0 26px;display:flex;gap:11px;align-items:center">
+      <input value="{{ chatInput }}" onChange="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" placeholder="Ask about your results" style="flex:1;height:52px;border-radius:999px;border:1px solid var(--color-neutral-300);background:#fff;padding:0 22px;font-size:15.5px;box-sizing:border-box"></input>
+      <button onClick="{{ sendChat }}" style="flex:none;width:52px;height:52px;border-radius:999px;border:none;background:var(--color-accent);color:#fff;font-size:19px">↑</button>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeDetail }}" style="position:fixed;inset:0;background:rgba(32,30,29,.45);z-index:40;display:flex;justify-content:flex-end">
+  <div onClick="{{ stop }}" class="vk-scroll" style="width:min(620px,100%);background:var(--color-bg);height:100%;padding:36px 44px 60px;animation:vkUp .3s ease both;box-shadow:var(--shadow-lg)">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+      <button onClick="{{ closeDetail }}" style="border:1px solid var(--color-neutral-400);background:transparent;border-radius:999px;font-size:13.5px;color:var(--color-neutral-800);padding:9px 18px">Close</button>
+      <div style="flex:1"></div>
+      <button onClick="{{ toggleSave }}" style="border:1px solid var(--color-neutral-400);background:{{ saveBg }};color:{{ saveFg }};border-radius:999px;font-size:13.5px;padding:9px 18px">{{ saveLabel }}</button>
+    </div>
+    <h2 style="font-size:44px;line-height:1.05;margin:0 0 8px">{{ detailTitle }}</h2>
+    <p style="font-size:14.5px;color:var(--color-neutral-600);margin:0 0 24px">{{ detailIndustry }}</p>
+    <div style="display:flex;align-items:flex-end;gap:14px;margin-bottom:6px">
+      <span style="font-family:var(--font-heading);font-size:64px;line-height:1;color:var(--color-accent-700)">{{ detailFit }}</span>
+      <span style="font-size:15px;color:var(--color-neutral-700);padding-bottom:10px">fit · {{ detailConfidence }} confidence</span>
+    </div>
+    <sc-if value="{{ hasDelta }}" hint-placeholder-val="{{ false }}">
+      <p style="font-size:14px;color:var(--color-accent-2-800);margin:0 0 16px">{{ deltaNote }}</p>
+    </sc-if>
+    <p style="font-size:17px;line-height:1.55;margin:16px 0 32px">{{ detailBlurb }}</p>
+
+    <h4 style="font-size:22px;margin:0 0 14px">Why you fit</h4>
+    <div style="border-radius:26px;background:#fff;border:1px solid var(--color-neutral-300);padding:24px;margin-bottom:28px;display:flex;flex-direction:column;gap:17px">
+      <sc-for list="{{ detailWhy }}" as="w" hint-placeholder-count="4">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px">
+            <span style="color:var(--color-neutral-800)">{{ w.name }}</span>
+            <span style="color:{{ w.verdictColor }}">{{ w.verdict }}</span>
+          </div>
+          <div style="position:relative;height:9px;border-radius:999px;background:var(--color-neutral-200)">
+            <div style="position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:{{ w.color }};width:{{ w.youW }}"></div>
+            <div style="position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--color-neutral-800);left:{{ w.needW }}"></div>
+          </div>
+        </div>
+      </sc-for>
+      <p style="font-size:12.5px;color:var(--color-neutral-600);margin:2px 0 0">Bar is you. Line is what the role typically asks for.</p>
+    </div>
+
+    <h4 style="font-size:22px;margin:0 0 14px">What you'd need to close</h4>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:30px">
+      <sc-for list="{{ detailGaps }}" as="g" hint-placeholder-count="3">
+        <div style="padding:18px 20px;border-radius:24px;background:var(--color-accent-100);border:1px solid var(--color-accent-300)">
+          <div style="font-size:16px;margin-bottom:4px">{{ g.title }}</div>
+          <div style="font-size:13.5px;color:var(--color-neutral-700);line-height:1.45">{{ g.note }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;gap:11px;flex-wrap:wrap">
+      <button onClick="{{ simFromDetail }}" style="border:none;border-radius:999px;background:var(--color-accent);color:#fff;font-family:var(--font-heading);font-size:16px;padding:15px 28px" style-hover="background:var(--color-accent-600)">Run a day in this life</button>
+      <button onClick="{{ askAboutDetail }}" style="border:1.5px solid var(--color-neutral-400);border-radius:999px;background:transparent;font-size:15.5px;color:var(--color-neutral-800);padding:15px 28px" style-hover="border-color:var(--color-accent);color:var(--color-accent-700)">Ask your advocate</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const T = {
+  analytical:'Analytical Thinking', concern:'Concern for Others', integrity:'Integrity',
+  social:'Social Orientation', selfControl:'Self-Control', stress:'Stress Tolerance',
+  initiative:'Initiative', cooperation:'Cooperation', persistence:'Persistence',
+  adaptability:'Adaptability', achievement:'Achievement Drive', leadership:'Leadership',
+  dependability:'Dependability', innovation:'Innovation', independence:'Independence',
+  detail:'Attention to Detail'
+};
+
+const CARDS = [
+  {ctx:'Tuesday, 4pm', q:'Your group just lost a member two days before the deadline.',
+   a:{l:'Redraw the plan and reassign the work yourself', s:'Somebody has to hold the shape of it', d:{leadership:2, initiative:2}},
+   b:{l:'Check in with everyone first', s:'Find out who is already stretched', d:{concern:2, cooperation:2}}},
+  {ctx:'A number looks wrong', q:'The dataset you were handed does not add up.',
+   a:{l:'Dig until you find why', s:'You will not be able to let it go', d:{analytical:2, persistence:2}},
+   b:{l:'Flag it to the owner, note the caveat', s:'It is their data and their call', d:{integrity:2, dependability:1}}},
+  {ctx:'New brief', q:'You get a brief with almost no instructions.',
+   a:{l:'Good. Invent the approach', s:'The blank page is the fun part', d:{innovation:2, independence:2}},
+   b:{l:'Ask for the constraints first', s:'Guessing wastes everyone a week', d:{detail:2, cooperation:1}}},
+  {ctx:'Timeline change', q:'The deadline just moved up by a week.',
+   a:{l:'Cut scope, protect the quality', s:'Ship less, ship it properly', d:{selfControl:2, detail:1}},
+   b:{l:'Push hard and keep everything', s:'You would rather find the extra hours', d:{achievement:2, stress:1}}},
+  {ctx:'On the call', q:'A client is angry and it is not really your fault.',
+   a:{l:'Let them finish, then say how it landed', s:'They need to be heard before fixed', d:{concern:2, selfControl:2}},
+   b:{l:'Go straight to the fix and the date', s:'Calm comes from a plan', d:{stress:2, analytical:1}}},
+  {ctx:'A quiet afternoon', q:'Nothing urgent is on your plate.',
+   a:{l:'Learn a tool nobody asked you to learn', s:'It will be useful in three months', d:{initiative:2, innovation:1}},
+   b:{l:'Clear the backlog nobody touches', s:'The boring pile is still a pile', d:{dependability:2, detail:2}}},
+  {ctx:'In the meeting', q:'Your manager\u2019s plan has a flaw and you can prove it.',
+   a:{l:'Say it in the room, with the evidence', s:'Waiting costs the team a month', d:{integrity:2, leadership:1}},
+   b:{l:'Raise it privately afterwards', s:'Being right in public is expensive', d:{cooperation:2, selfControl:1}}},
+  {ctx:'Mid-quarter', q:'A new system replaces the one you know.',
+   a:{l:'Adopt it early, learn it live', s:'You would rather be first than safe', d:{adaptability:2, initiative:1}},
+   b:{l:'Wait for the documentation', s:'Then do it once, correctly', d:{detail:2, dependability:1}}},
+  {ctx:'Two months in', q:'The thing you have been building is not working.',
+   a:{l:'Keep going', s:'Most of it fails right before it works', d:{persistence:2, achievement:1}},
+   b:{l:'Stop, re-scope, restart clean', s:'Sunk cost is not a strategy', d:{adaptability:2, analytical:1}}},
+  {ctx:'Your best week', q:'What would it actually look like?',
+   a:{l:'One long problem, alone, headphones on', s:'Deep and uninterrupted', d:{independence:2, analytical:1}},
+   b:{l:'Lots of people, lots of rooms', s:'Momentum from other humans', d:{social:2, cooperation:1}}},
+  {ctx:'Someone newer', q:'A junior on your team is visibly struggling.',
+   a:{l:'Sit with them until it clicks', s:'However long that takes', d:{concern:2, social:1}},
+   b:{l:'Point them at what they need', s:'Then leave them room to get there', d:{independence:2, selfControl:1}}},
+  {ctx:'Friday, 6pm', q:'Something breaks right as you are packing up.',
+   a:{l:'Stay until it is stable', s:'You will not sleep otherwise', d:{dependability:2, stress:2}},
+   b:{l:'Contain it, hand it off', s:'The weekend is part of the job too', d:{selfControl:2, leadership:1}}}
+];
+
+const FOLLOWUPS = {
+  leadership: {ctx:'Follow-up', q:'The team is stuck and nobody is deciding.',
+    a:{l:'Make the call and own it', s:'Wrong beats stalled', d:{leadership:3, initiative:1}},
+    b:{l:'Get the group to a decision together', s:'Buy-in is worth the extra hour', d:{cooperation:2, concern:1}}},
+  innovation: {ctx:'Follow-up', q:'There is a proven way to do this and an untested one.',
+    a:{l:'Try the untested one', s:'The proven way is already priced in', d:{innovation:3, independence:1}},
+    b:{l:'Take the proven way', s:'Novelty is not the deliverable', d:{dependability:2, detail:1}}},
+  stress: {ctx:'Follow-up', q:'Three things go wrong in the same hour.',
+    a:{l:'You get calmer as it escalates', s:'Pressure sharpens you', d:{stress:3, selfControl:1}},
+    b:{l:'You triage hard and shed the rest', s:'One thing at a time or nothing', d:{detail:2, analytical:1}}},
+  social: {ctx:'Follow-up', q:'A room full of people you have never met.',
+    a:{l:'You will know five of them by the end', s:'That is the point of the room', d:{social:3, initiative:1}},
+    b:{l:'You will find the one good conversation', s:'Depth over circulation', d:{independence:2, concern:1}}},
+  detail: {ctx:'Follow-up', q:'The work is done but not checked.',
+    a:{l:'Check every line before it goes', s:'Your name is on it', d:{detail:3, dependability:1}},
+    b:{l:'Send it, fix what comes back', s:'Speed is a kind of quality', d:{adaptability:2, achievement:1}}},
+  integrity: {ctx:'Follow-up', q:'A small omission would make the report land better.',
+    a:{l:'Include it anyway', s:'The awkward number is still the number', d:{integrity:3, analytical:1}},
+    b:{l:'Leave it for the appendix', s:'Lead with what they can act on', d:{leadership:2, adaptability:1}}}
+};
+
+const CAREERS = [
+  {id:'ux', title:'UX Researcher', industry:'Computer & Mathematical', group:'people', mono:'UX',
+   target:{concern:4.3, analytical:4.2, social:4.0, detail:3.9},
+   blurb:'You spend your weeks with users and then argue for them inside the building. Half listening, half evidence.',
+   gaps:[{title:'Interview reps', note:'Ten moderated sessions is the fastest way in. Volunteer for a study.'},{title:'Basic analysis', note:'Affinity mapping and simple stats are enough to start.'},{title:'A portfolio case', note:'One study written up end to end beats a certificate.'}],
+   manager:'Priya, research lead', role:'junior UX researcher'},
+  {id:'da', title:'Data Analyst', industry:'Computer & Mathematical', group:'technical', mono:'DA',
+   target:{analytical:4.6, detail:4.3, independence:3.9, integrity:4.0},
+   blurb:'A question arrives vague and leaves as a number somebody can act on. Most of the job is deciding what to trust.',
+   gaps:[{title:'SQL', note:'Joins, window functions, and the patience to check your own query.'},{title:'One visualisation tool', note:'Tableau or Power BI. Pick one, go deep.'},{title:'A public project', note:'Any messy dataset cleaned in the open.'}],
+   manager:'Arun, analytics manager', role:'junior data analyst'},
+  {id:'pm', title:'Product Manager', industry:'Management', group:'leadership', mono:'PM',
+   target:{leadership:4.4, adaptability:4.2, cooperation:4.2, initiative:4.3},
+   blurb:'No authority, all responsibility. You hold the direction while eight people pull it in different ways.',
+   gaps:[{title:'Shipping something', note:'Any small product with real users. Side project counts.'},{title:'Prioritisation language', note:'Learn to say no in a way that survives the meeting.'},{title:'Enough technical depth', note:'You need to know what is cheap and what is not.'}],
+   manager:'Neha, group PM', role:'associate product manager'},
+  {id:'np', title:'Nurse Practitioner', industry:'Healthcare Practitioners', group:'people', mono:'NP',
+   target:{concern:4.7, stress:4.5, dependability:4.6, integrity:4.5},
+   blurb:'Care under time pressure. The empathy is the clinical skill, not a soft addition to it.',
+   gaps:[{title:'Clinical qualification', note:'The long route. Worth knowing before you commit.'},{title:'Shift tolerance', note:'Try a hospital volunteer rota first.'},{title:'Composure practice', note:'The days do not slow down for you.'}],
+   manager:'Dr. Rao, ward lead', role:'nursing intern'},
+  {id:'se', title:'Software Engineer', industry:'Computer & Mathematical', group:'technical', mono:'SE',
+   target:{analytical:4.5, innovation:4.0, independence:4.2, persistence:4.3},
+   blurb:'Long stretches of being wrong, punctuated by being right. Tolerance for that loop is the actual requirement.',
+   gaps:[{title:'One language, properly', note:'Depth in one beats a list of six.'},{title:'Reading other people\u2019s code', note:'Contribute a small fix to something open source.'},{title:'Systems basics', note:'Enough to reason about why it is slow.'}],
+   manager:'Sam, tech lead', role:'junior engineer'},
+  {id:'ed', title:'Educator', industry:'Education & Training', group:'people', mono:'ED',
+   target:{social:4.4, concern:4.5, persistence:4.4, adaptability:4.1},
+   blurb:'You explain the same idea eleven ways until one lands. The reward is delayed and then very large.',
+   gaps:[{title:'Classroom hours', note:'Assist before you lead. Tutoring counts.'},{title:'Teaching credential', note:'Route depends on the level you want.'},{title:'Voice and pacing', note:'Learnable, and it changes everything.'}],
+   manager:'Mrs. Kapoor, head of year', role:'trainee teacher'},
+  {id:'om', title:'Operations Manager', industry:'Production & Logistics', group:'leadership', mono:'OM',
+   target:{dependability:4.6, selfControl:4.3, detail:4.4, leadership:4.1},
+   blurb:'You make the same thing happen well every day. Invisible when it works, which is most of the point.',
+   gaps:[{title:'Process mapping', note:'Learn to draw a flow before you change it.'},{title:'A frontline stint', note:'Credibility comes from having done the shift.'},{title:'Basic supply metrics', note:'Throughput, cycle time, defect rate.'}],
+   manager:'Vikram, site director', role:'operations associate'},
+  {id:'fa', title:'Financial Analyst', industry:'Business & Financial', group:'technical', mono:'FA',
+   target:{analytical:4.5, integrity:4.4, detail:4.5, selfControl:4.0},
+   blurb:'Judgement dressed as arithmetic. The model is easy; defending the assumption is the job.',
+   gaps:[{title:'Modelling', note:'Build a three-statement model from a real 10-K.'},{title:'Accounting literacy', note:'Enough to spot when the story and the numbers differ.'},{title:'Written clarity', note:'A memo nobody reads twice.'}],
+   manager:'Dan, finance manager', role:'analyst'},
+  {id:'ce', title:'Civil Engineer', industry:'Architecture & Engineering', group:'technical', mono:'CE',
+   target:{analytical:4.3, detail:4.6, dependability:4.5, integrity:4.4},
+   blurb:'Consequences are physical and permanent. Precision is not perfectionism here, it is the safety margin.',
+   gaps:[{title:'Licensure path', note:'Know the exam sequence before year three.'},{title:'Site exposure', note:'Drawings read differently after a site week.'},{title:'CAD fluency', note:'Table stakes, and quick to acquire.'}],
+   manager:'Ravi, project engineer', role:'graduate engineer'},
+  {id:'ms', title:'Marketing Strategist', industry:'Business & Financial', group:'leadership', mono:'MS',
+   target:{innovation:4.3, initiative:4.4, social:4.1, adaptability:4.2},
+   blurb:'You decide what a thing means to a stranger in three seconds, then defend that with numbers.',
+   gaps:[{title:'One channel deeply', note:'Performance, content or brand. Not all three.'},{title:'Measurement', note:'Attribution basics keep you from bluffing.'},{title:'A campaign you ran', note:'Even a tiny budget with a real result.'}],
+   manager:'Zoe, brand director', role:'marketing associate'},
+  {id:'cp', title:'Clinical Psychologist', industry:'Healthcare Practitioners', group:'people', mono:'CP',
+   target:{concern:4.6, selfControl:4.5, integrity:4.6, analytical:4.2},
+   blurb:'You hold other people\u2019s weight for fifty minutes at a time without carrying it home. That is trainable and hard.',
+   gaps:[{title:'Long qualification', note:'Masters plus supervised hours. Plan the decade.'},{title:'Supervised practice', note:'Start with a helpline or peer support role.'},{title:'Your own supervision', note:'Non-negotiable for staying in the work.'}],
+   manager:'Dr. Menon, clinic supervisor', role:'trainee psychologist'},
+  {id:'ps', title:'Emergency Responder', industry:'Protective Service', group:'people', mono:'ER',
+   target:{stress:4.7, integrity:4.5, selfControl:4.4, dependability:4.5},
+   blurb:'Calm is the deliverable. Everything else is procedure you can be taught.',
+   gaps:[{title:'Physical standard', note:'There is a test and a timeline.'},{title:'Certification', note:'EMT-basic or equivalent to start.'},{title:'Scenario training', note:'Repetition is what makes calm automatic.'}],
+   manager:'Captain Shah, watch commander', role:'probationary responder'}
+];
+
+const ACTION_SEED = [
+  {label:'Book one conversation with someone doing this job', meta:'This week · 30 minutes'},
+  {label:'Run a day in the life for your top match', meta:'In the app · 5 minutes'},
+  {label:'Pick one gap and start it', meta:'Choose from your match page'},
+  {label:'Re-check your profile after four weeks', meta:'Traits move slowly, but they move'}
+];
+
+const PILLARS = [
+  {n:'01', title:'Micro-scenarios, not a questionnaire', body:'Fourteen behavioural cards, each one a situation you have already been in.', old:'thirty-minute academic inventories'},
+  {n:'02', title:'Traits mapped to real demands', body:'Your sixteen work styles scored against what each occupation genuinely asks for.', old:'a static database of broad job titles'},
+  {n:'03', title:'A day you can actually play', body:'Roleplay the job with your manager before you spend three years on it.', old:'a static PDF report'},
+  {n:'04', title:'An advocate that argues back', body:'Ask why, disagree, and get a straight answer grounded in your own profile.', old:'a score and a shrug'}
+];
+
+class Component extends DCLogic {
+  state = {
+    screen:'welcome', name:'', stage:'', qi:0, answers:[], adaptive:[],
+    traits:null, revealIdx:0, tab:'home', filter:'All', openId:null, saved:[],
+    doneActions:[], chat:[], chatInput:'', chatBusy:false,
+    sim:null, simMsgs:[], simInput:'', simBusy:false, simHistory:[], fitDelta:{},
+    profiles:[]
+  };
+  chatRef = React.createRef();
+  simRef = React.createRef();
+
+  componentDidUpdate() {
+    [this.chatRef, this.simRef].forEach(r => {
+      const el = r.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    });
+  }
+
+  snapshot() {
+    const s = this.state;
+    return {name: s.name || 'Unnamed', stage:s.stage, traits:s.traits, saved:s.saved,
+      doneActions:s.doneActions, fitDelta:s.fitDelta, simHistory:s.simHistory, chat:s.chat};
+  }
+
+  saveAndExit = () => {
+    const p = this.snapshot();
+    this.setState(s => ({
+      profiles: s.profiles.filter(x => x.name !== p.name).concat([p]),
+      screen:'welcome', name:'', stage:'', qi:0, answers:[], adaptive:[], traits:null,
+      revealIdx:0, tab:'home', openId:null, saved:[], doneActions:[], chat:[], chatInput:'',
+      sim:null, simMsgs:[], simInput:'', simHistory:[], fitDelta:{}
+    }));
+  };
+
+  loadProfile = (p) => {
+    this.setState({screen:'app', tab:'home', openId:null, name:p.name, stage:p.stage,
+      traits:p.traits, saved:p.saved, doneActions:p.doneActions, fitDelta:p.fitDelta,
+      simHistory:p.simHistory, chat:p.chat, sim:null, simMsgs:[], chatInput:'', simInput:''});
+  };
+
+  cards() { return CARDS.concat(this.state.adaptive.map(k => FOLLOWUPS[k])); }
+
+  rawTraits(answers) {
+    const t = {};
+    Object.keys(T).forEach(k => { t[k] = 50; });
+    answers.forEach(d => { Object.keys(d).forEach(k => { t[k] += d[k] * 8; }); });
+    Object.keys(t).forEach(k => { t[k] = Math.max(22, Math.min(97, Math.round(t[k]))); });
+    return t;
+  }
+
+  answer(delta) {
+    const answers = this.state.answers.concat([delta]);
+    const qi = this.state.qi + 1;
+    if (qi === CARDS.length && this.state.adaptive.length === 0) {
+      const t = this.rawTraits(answers);
+      const picks = Object.keys(FOLLOWUPS).sort((a,b) => Math.abs(t[a]-50) - Math.abs(t[b]-50)).slice(0,2);
+      this.setState({answers, qi, adaptive:picks});
+      return;
+    }
+    if (qi >= CARDS.length + this.state.adaptive.length) {
+      const traits = this.rawTraits(answers);
+      this.setState({answers, qi, traits, screen:'reveal', revealIdx:0, chat:[{role:'a', text:this.openingLine(traits)}]});
+      return;
+    }
+    this.setState({answers, qi});
+  }
+
+  sorted(traits) { return Object.keys(T).sort((a,b) => traits[b] - traits[a]); }
+
+  fitFor(c, traits) {
+    const keys = Object.keys(c.target);
+    let sum = 0;
+    keys.forEach(k => {
+      const you = traits[k] / 20;
+      sum += Math.max(0, 100 - 24 * Math.abs(c.target[k] - you));
+    });
+    let f = Math.round(sum / keys.length);
+    f = Math.max(38, Math.min(96, f)) + (this.state.fitDelta[c.id] || 0);
+    return Math.max(35, Math.min(98, f));
+  }
+
+  ranked() {
+    const t = this.state.traits;
+    if (!t) return [];
+    return CAREERS.map(c => ({c, fit:this.fitFor(c, t)})).sort((a,b) => b.fit - a.fit);
+  }
+
+  conf(f) { return f >= 80 ? 'high' : f >= 68 ? 'moderate' : 'worth a look'; }
+
+  openingLine(traits) {
+    const top = this.sorted(traits).slice(0,2).map(k => T[k]);
+    const best = CAREERS.map(c => ({c, fit:this.fitFor(c, traits)})).sort((a,b)=>b.fit-a.fit)[0];
+    return 'Read your scenarios. Two things stood out: ' + top[0] + ' and ' + top[1] + '. That combination points hardest at ' + best.c.title + ', though nothing here is a verdict. Ask me anything about it, or push back if it feels wrong.';
+  }
+
+  profileSummary() {
+    const t = this.state.traits || {};
+    return this.sorted(t).map(k => T[k] + ' ' + Math.round(t[k]/20*10)/10 + '/5').join(', ');
+  }
+
+  async ask(messages, system) {
+    try { return await window.claude.complete({ messages, system, max_tokens: 700 }); }
+    catch (e) { return null; }
+  }
+
+  sendChatText = async (text) => {
+    if (!text.trim() || this.state.chatBusy) return;
+    const chat = this.state.chat.concat([{role:'u', text}]);
+    this.setState({chat, chatInput:'', chatBusy:true});
+    const sys = 'You are Vokate, a career advocate for someone in their twenties. Warm, plain language, no jargon, no bullet lists unless asked, 3-5 sentences. You have their behavioural trait profile from a 14-scenario assessment based on the O*NET work styles data: ' + this.profileSummary() + '. Their top career matches: ' + this.ranked().slice(0,4).map(r => r.c.title + ' ' + r.fit + '%').join(', ') + '. Traits are probabilistic signals, not verdicts - be honest about that when it matters. Advocate for them: name the strength behind the advice. Never invent job statistics.';
+    const hist = chat.slice(-8).map(m => ({role: m.role === 'u' ? 'user' : 'assistant', content: m.text}));
+    const reply = await this.ask(hist, sys);
+    this.setState(s => ({chat: s.chat.concat([{role:'a', text: reply || 'I lost that connection for a second. Ask me again and I will pick it up.'}]), chatBusy:false}));
+  };
+
+  startSim = async (career) => {
+    this.setState({tab:'sim', openId:null, sim:career, simMsgs:[], simInput:'', simBusy:true});
+    const reply = await this.ask([{role:'user', content:'Start the day. Open with your first message to me.'}], this.simSystem(career));
+    this.setState({simMsgs:[{role:'a', text: reply || (career.manager.split(',')[0] + ': Morning. Grab a coffee, we have got a messy one today. Can you take the first look?')}], simBusy:false});
+  };
+
+  simSystem(c) {
+    const who = c.manager.split(',')[0];
+    return 'You are ' + c.manager + ', running a real workday roleplay. The user is a ' + c.role + ' on their first weeks. Play the day out in short turns: one situation at a time, 2-4 sentences, always ending with something they must respond to. Stay concrete and realistic to the work of a ' + c.title + '. React honestly to their choices - warm but not soft, and let a weak call have a consequence. Never break character unless told to wrap up. Prefix nothing; just speak as ' + who + '.';
+  }
+
+  sendSimText = async (text) => {
+    if (!text.trim() || this.state.simBusy) return;
+    const msgs = this.state.simMsgs.concat([{role:'u', text}]);
+    this.setState({simMsgs:msgs, simInput:'', simBusy:true});
+    const hist = msgs.map(m => ({role: m.role === 'u' ? 'user' : 'assistant', content: m.text}));
+    const reply = await this.ask(hist, this.simSystem(this.state.sim));
+    this.setState(s => ({simMsgs: s.simMsgs.concat([{role:'a', text: reply || 'Line dropped. Say that again?'}]), simBusy:false}));
+  };
+
+  finishSim = async () => {
+    const c = this.state.sim;
+    if (!c || this.state.simBusy) return;
+    this.setState({simBusy:true});
+    const transcript = this.state.simMsgs.map(m => (m.role === 'u' ? 'THEM: ' : 'MANAGER: ') + m.text).join('\n');
+    const sys = 'You are Vokate, a career advocate. You just watched this person roleplay a day as a ' + c.role + '. Their trait profile: ' + this.profileSummary() + '. Write a debrief of 4-6 sentences: what their choices showed, where the role would tax them, and whether it moved your read on the fit. Warm, plain, specific to what they actually said. End with a final line exactly in the form FIT: +4 or FIT: -3 (an integer between -6 and +6) reflecting how much this day should move their fit score for ' + c.title + '.';
+    const out = await this.ask([{role:'user', content: transcript || 'They left almost immediately.'}], sys);
+    const text = out || 'You left before the day really tested you. Run it again when you have ten minutes.';
+    const m = text.match(/FIT:\s*([+-]?\d+)/);
+    const delta = m ? Math.max(-6, Math.min(6, parseInt(m[1], 10))) : 0;
+    const body = text.replace(/FIT:\s*[+-]?\d+/, '').trim();
+    this.setState(s => ({
+      sim:null, simBusy:false, simMsgs:[], tab:'chat',
+      fitDelta: Object.assign({}, s.fitDelta, {[c.id]: (s.fitDelta[c.id] || 0) + delta}),
+      simHistory: s.simHistory.concat([{title:c.title, note: (delta >= 0 ? 'Fit moved +' : 'Fit moved ') + delta + ' after your day'}]),
+      chat: s.chat.concat([{role:'a', text:'Debrief from your day as a ' + c.role + '.\n\n' + body}])
+    }));
+  };
+
+  renderVals() {
+    const s = this.state;
+    const t = s.traits;
+    const cards = this.cards();
+    const card = cards[s.qi] || cards[0];
+    const total = CARDS.length + (s.adaptive.length || 2);
+    const live = this.rawTraits(s.answers);
+    const ranked = this.ranked();
+    const top = ranked[0];
+    const open = s.openId ? CAREERS.find(c => c.id === s.openId) : null;
+    const revealTraits = t ? this.sorted(t) : [];
+    const accent = 'var(--color-accent)';
+    const sage = 'var(--color-accent-2-600)';
+
+    const reveals = t ? [
+      (() => { const k = revealTraits[0]; const pct = Math.max(3, Math.round((100 - t[k]) * 0.55));
+        return {kicker:'Your loudest signal', title:'Top ' + pct + '% for ' + T[k],
+          body:'Across 858 occupations, this is the trait that most separates where you would thrive from where you would grind.'}; })(),
+      (() => { const k = revealTraits[1]; const k2 = revealTraits[2];
+        return {kicker:'The pair underneath', title:T[k] + ' + ' + T[k2],
+          body:'On their own these are common. Together they are the combination that makes your shortlist look the way it does.'}; })(),
+      (() => { const k = revealTraits[15];
+        return {kicker:'What you are not', title:'Low on ' + T[k],
+          body:'Worth knowing. Roles built on this will cost you more energy than they return, whatever the salary says.'}; })(),
+      {kicker:'Your shortlist', title: top ? top.c.title + ' leads at ' + top.fit + '%' : '',
+       body:'Ranked against what each occupation actually demands. Open any of them and argue with us.'}
+    ] : [];
+    const rv = reveals[Math.min(s.revealIdx, reveals.length - 1)] || {kicker:'', title:'', body:''};
+
+    const meterOf = (k, v) => ({name:T[k], w: v + '%', v: Math.round(v/20*10)/10, color: v >= 70 ? accent : sage});
+
+    const bubbles = (arr) => arr.map((m, i) => ({
+      text:m.text, justify: m.role === 'u' ? 'flex-end' : 'flex-start',
+      bg: m.role === 'u' ? 'var(--color-accent)' : '#fff',
+      fg: m.role === 'u' ? '#fff' : 'var(--color-text)',
+      border: m.role === 'u' ? 'var(--color-accent)' : 'var(--color-neutral-300)',
+      key:i
+    }));
+
+    const navDefs = [{id:'home', label:'Overview'}, {id:'matches', label:'Matches'},
+      {id:'sim', label:'The day'}, {id:'plan', label:'Plan'}, {id:'chat', label:'Advocate'}];
+
+    const filters = ['All','People','Technical','Leadership'].map(f => ({
+      label:f, pick: () => this.setState({filter:f}),
+      bg: s.filter === f ? 'var(--color-accent)' : '#fff',
+      color: s.filter === f ? '#fff' : 'var(--color-neutral-800)',
+      border: s.filter === f ? 'var(--color-accent)' : 'var(--color-neutral-300)'
+    }));
+    const fkey = s.filter.toLowerCase();
+    const visible = ranked.filter(r => fkey === 'all' || r.c.group === fkey);
+
+    const detailWhy = open && t ? Object.keys(open.target).map(k => {
+      const you = t[k] / 20, need = open.target[k];
+      const gap = you - need;
+      return {name:T[k], youW: (you/5*100) + '%', needW: (need/5*100) + '%',
+        color: gap >= -0.3 ? accent : sage,
+        verdict: gap >= 0.35 ? 'above what it asks' : gap >= -0.3 ? 'right in range' : 'below the usual bar',
+        verdictColor: gap >= -0.3 ? 'var(--color-accent-700)' : 'var(--color-neutral-600)'};
+    }) : [];
+
+    const delta = open ? (s.fitDelta[open.id] || 0) : 0;
+
+    return {
+      isWelcome: s.screen === 'welcome', isOnboard: s.screen === 'onboard',
+      isQuiz: s.screen === 'quiz', isReveal: s.screen === 'reveal', isApp: s.screen === 'app',
+      goHome: () => { if (s.screen === 'app') this.setState({tab:'home', openId:null}); },
+      pillars: PILLARS,
+      start: () => this.setState({screen:'onboard'}),
+      hasProfiles: s.profiles.length > 0,
+      startLabel: s.profiles.length > 0 ? 'Start someone new' : 'Take the assessment',
+      profiles: s.profiles.map(p => ({
+        name: p.name, initial: (p.name || '?').slice(0,1).toUpperCase(),
+        meta: (p.traits ? CAREERS.map(c => ({c, fit:this.fitFor(c, p.traits)})).sort((a,b) => b.fit - a.fit)[0].c.title : 'In progress') + ' · ' + p.saved.length + ' saved',
+        open: () => this.loadProfile(p)
+      })),
+      saveAndExit: this.saveAndExit,
+
+      nameVal: s.name, onName: e => this.setState({name:e.target.value}),
+      stages: ['Still studying','First job','Between things','Thinking about a switch'].map(l => ({
+        label:l, pick: () => this.setState({stage:l}),
+        bg: s.stage === l ? 'var(--color-accent-100)' : '#fff',
+        border: s.stage === l ? 'var(--color-accent)' : 'var(--color-neutral-300)'
+      })),
+      toQuiz: () => this.setState({screen:'quiz'}),
+
+      progressPct: Math.round(s.qi / total * 100) + '%',
+      progressLabel: Math.min(s.qi + 1, total) + ' / ' + total,
+      isAdaptive: s.qi >= CARDS.length,
+      adaptiveTrait: s.qi >= CARDS.length && s.adaptive[s.qi - CARDS.length] ? T[s.adaptive[s.qi - CARDS.length]] : '',
+      cardKey: 'c' + s.qi, cardContext: card.ctx, cardPrompt: card.q,
+      cardOptions: [
+        {label:card.a.l, sub:card.a.s, pick: () => this.answer(card.a.d)},
+        {label:card.b.l, sub:card.b.s, pick: () => this.answer(card.b.d)}
+      ],
+      liveMeters: this.sorted(live).slice(0,5).map(k => meterOf(k, live[k])),
+
+      revealKey: 'r' + s.revealIdx, revealKicker: rv.kicker, revealTitle: rv.title, revealBody: rv.body,
+      revealCount: (s.revealIdx + 1) + ' of ' + reveals.length,
+      nextReveal: () => {
+        if (s.revealIdx >= reveals.length - 1) this.setState({screen:'app', tab:'home'});
+        else this.setState({revealIdx: s.revealIdx + 1});
+      },
+
+      tabHome: s.tab === 'home', tabMatches: s.tab === 'matches', tabSim: s.tab === 'sim',
+      tabChat: s.tab === 'chat', tabPlan: s.tab === 'plan',
+      navItems: navDefs.map(d => ({label:d.label, pick: () => this.setState({tab:d.id, openId:null}),
+        bg: s.tab === d.id ? 'var(--color-accent)' : 'transparent',
+        color: s.tab === d.id ? '#fff' : 'var(--color-neutral-800)',
+        border: s.tab === d.id ? 'var(--color-accent)' : 'transparent'})),
+
+      greeting: s.stage ? s.stage : 'Your profile',
+      userName: s.name || 'Friend',
+      userInitial: (s.name || 'F').slice(0,1).toUpperCase(),
+      topTitle: top ? top.c.title : '', topIndustry: top ? top.c.industry : '',
+      topFit: top ? top.fit + '%' : '', topConfidence: top ? this.conf(top.fit) : '',
+      openTop: () => this.setState({openId: top ? top.c.id : null}),
+      simTop: () => { if (top) this.startSim(top.c); },
+
+      actions: ACTION_SEED.map((a, i) => {
+        const done = s.doneActions.indexOf(i) >= 0;
+        return {label:a.label, meta:a.meta, mark: done ? '✓' : '',
+          bg: done ? 'var(--color-accent-2-100)' : '#fff',
+          ring: done ? 'var(--color-accent-2-600)' : 'var(--color-neutral-400)',
+          dot: done ? 'var(--color-accent-2-600)' : 'transparent',
+          strike: done ? 'line-through' : 'none',
+          toggle: () => this.setState(st => ({doneActions: done ? st.doneActions.filter(x => x !== i) : st.doneActions.concat([i])}))};
+      }),
+      actionsDone: s.doneActions.length + ' of ' + ACTION_SEED.length + ' done',
+
+      hasSaved: s.saved.length > 0, noSaved: s.saved.length === 0,
+      savedList: ranked.filter(r => s.saved.indexOf(r.c.id) >= 0).map(r => ({
+        title:r.c.title, mono:r.c.mono, fit:r.fit + '%', open: () => this.setState({openId:r.c.id})})),
+
+      profileMeters: t ? this.sorted(t).slice(0,8).map(k => meterOf(k, t[k])) : [],
+      retake: () => this.setState({screen:'quiz', qi:0, answers:[], adaptive:[], traits:null, saved:[], fitDelta:{}}),
+
+      filters,
+      matches: visible.map(r => ({
+        title:r.c.title, industry:r.c.industry, mono:r.c.mono, fit:r.fit + '%', fitW: r.fit + '%',
+        confidence:this.conf(r.fit),
+        monoBg: r.fit >= 78 ? 'var(--color-accent-200)' : 'var(--color-neutral-200)',
+        monoFg: r.fit >= 78 ? 'var(--color-accent-800)' : 'var(--color-neutral-700)',
+        tags: t ? Object.keys(r.c.target).sort((a,b) => t[b] - t[a]).slice(0,3).map(k => T[k]) : [],
+        open: () => this.setState({openId:r.c.id})
+      })),
+
+      simIdle: !s.sim, simRunning: !!s.sim,
+      simChoices: ranked.slice(0,4).map(r => ({title:r.c.title, manager:'With ' + r.c.manager, mono:r.c.mono,
+        run: () => this.startSim(r.c)})),
+      hasSimHistory: s.simHistory.length > 0, simHistory: s.simHistory,
+      simTitle: s.sim ? s.sim.title : '', simSubtitle: s.sim ? 'You are the ' + s.sim.role : '',
+      simManager: s.sim ? s.sim.manager : '',
+      simMessages: bubbles(s.simMsgs), simBusy: s.simBusy, simInput: s.simInput,
+      simScrollRef: this.simRef,
+      onSimInput: e => this.setState({simInput:e.target.value}),
+      onSimKey: e => { if (e.key === 'Enter') this.sendSimText(this.state.simInput); },
+      sendSim: () => this.sendSimText(this.state.simInput),
+      endSim: () => this.setState({sim:null, simMsgs:[]}),
+      finishSim: this.finishSim,
+
+      advisorStatus: s.chatBusy ? 'thinking' : 'reads your profile, argues your corner',
+      chatMessages: bubbles(s.chat), chatBusy: s.chatBusy, chatInput: s.chatInput,
+      chatScrollRef: this.chatRef,
+      onChatInput: e => this.setState({chatInput:e.target.value}),
+      onChatKey: e => { if (e.key === 'Enter') this.sendChatText(this.state.chatInput); },
+      sendChat: () => this.sendChatText(this.state.chatInput),
+      chatSuggestions: [
+        {label:'Why this match?', pick: () => this.sendChatText('Why did ' + (top ? top.c.title : 'my top match') + ' come out on top for me?')},
+        {label:'What should I do next?', pick: () => this.sendChatText('What is the single next step I should take this month?')},
+        {label:'I disagree with this', pick: () => this.sendChatText('Honestly this does not sound like me. What would change the result?')}
+      ],
+
+      detailOpen: !!open,
+      stop: e => e.stopPropagation(),
+      detailTitle: open ? open.title : '', detailIndustry: open ? open.industry : '',
+      detailFit: open ? this.fitFor(open, t) + '%' : '',
+      detailConfidence: open ? this.conf(this.fitFor(open, t)) : '',
+      detailBlurb: open ? open.blurb : '',
+      hasDelta: delta !== 0,
+      deltaNote: delta !== 0 ? (delta > 0 ? '+' : '') + delta + ' from the day you ran' : '',
+      detailWhy, detailGaps: open ? open.gaps : [],
+      closeDetail: () => this.setState({openId:null}),
+      saveLabel: open && s.saved.indexOf(open.id) >= 0 ? 'Saved' : 'Save',
+      saveBg: open && s.saved.indexOf(open.id) >= 0 ? 'var(--color-accent-2-200)' : 'transparent',
+      saveFg: open && s.saved.indexOf(open.id) >= 0 ? 'var(--color-accent-2-800)' : 'var(--color-neutral-800)',
+      toggleSave: () => { if (!open) return; this.setState(st => ({saved: st.saved.indexOf(open.id) >= 0 ? st.saved.filter(x => x !== open.id) : st.saved.concat([open.id])})); },
+      simFromDetail: () => this.startSim(open),
+      askAboutDetail: () => { this.setState({openId:null, tab:'chat'}); this.sendChatText('Tell me straight: would I actually be good at being a ' + open.title + '?'); }
+    };
+  }
+}
+</script>
+</body>
+</html>
