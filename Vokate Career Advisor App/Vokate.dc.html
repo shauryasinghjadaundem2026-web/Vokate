@@ -692,11 +692,57 @@ class Component extends DCLogic {
   }
 
   async ask(messages, system) {
+    if (!window.claude || typeof window.claude.complete !== 'function') return null;
     try {
       return await window.claude.complete({ messages, system, max_tokens: 700 });
     } catch (e) {
       return null;
     }
+  }
+
+  // Scripted fallbacks so the prototype demos end to end without a Claude account.
+  scriptChat(text) {
+    const t = this.state.traits || {};
+    const order = this.sorted(t);
+    const top1 = T[order[0]], top2 = T[order[1]], low = T[order[15]];
+    const ranked = this.ranked();
+    const best = ranked[0], second = ranked[1];
+    const q = (text || '').toLowerCase();
+    if (/why|top|match|come out/.test(q))
+      return best.c.title + ' came out at ' + best.fit + '% because your ' + top1 + ' and ' + top2 + ' sit right where that role leans hardest. ' + second.c.title + ' is close behind at ' + second.fit + '% and draws on the same pair, so you are not choosing between two different versions of yourself. What separates them is how much of the week is spent alone with the problem. Worth running a day in both before you decide.';
+    if (/disagree|not me|wrong|does not sound|doesn't sound/.test(q))
+      return 'Fair, and worth taking seriously. The scenarios read behaviour under pressure, which is not always how you see yourself on a calm day. If your ' + low + ' reading is off, that alone reshuffles the bottom half of your list. Retake the scenarios and answer as the version of you at 4pm on a bad week, and see if the shortlist moves.';
+    if (/next step|what should i do|this month|where do i start|first move/.test(q))
+      return 'One thing this month: get thirty minutes with someone already doing ' + best.c.title + '. Not advice, just their actual Tuesday. Your ' + top1 + ' means you will read more from that conversation than from any amount of reading, and it costs you a coffee. Then come back and tell me whether it still sounds like you.';
+
+    if (/salary|pay|money/.test(q))
+      return 'I do not hold pay data, so I will not guess at numbers for you. What I can say is that fit tends to compound: the roles where your ' + top1 + ' is the point rather than a bonus are the ones where you get promoted for being yourself. Look up real ranges for ' + best.c.title + ' in your city and weigh that against the list.';
+    if (/study|degree|course|qualif/.test(q))
+      return 'Before signing up for anything long, check the gaps listed on ' + best.c.title + '. Two of the three are things you can start this month for free, and they tell you whether the qualification is worth the years. Your ' + top2 + ' is the part no course teaches, and it is already there.';
+    return 'Your strongest signals are ' + top1 + ' and ' + top2 + ', and they are what push ' + best.c.title + ' to the front at ' + best.fit + '%. Treat that as a direction, not a verdict — the model reads behaviour, not ambition. Tell me which part you want pulled apart: the fit, the gaps, or what a week actually looks like.';
+  }
+
+  scriptSim(career, turn) {
+    const who = career.manager.split(',')[0];
+    const lines = [
+      'Morning. Before you settle in, I have got something messy. The work we promised for Thursday is built on numbers I no longer trust, and the person who put it together is on leave. Where do you want to start?',
+      'Good instinct. I have pulled the file up for you. Roughly a tenth of it looks wrong, and fixing it properly costs two days we do not have. Do we hand over something with a caveat on Thursday, or do we move the date?',
+      'Right. I need you in a room with the client at three to say that out loud. They will not love it. What is the first sentence out of your mouth?',
+      'That landed better than I expected. They have asked for a shorter version by end of day. It is now half past four and you have not eaten. What goes in it, and what gets cut?',
+      'Sent. One more thing before you go — the person on leave is back Monday and will find out how their work was handled. How do you want that conversation to open?',
+      'Good answer. That is the day, then. Anything you would have done differently in the first hour?'
+    ];
+    return (turn < lines.length ? lines[turn] : who + ': That is the shape of most weeks here. Wrap up when you are ready and we will talk about how it went.');
+  }
+
+  scriptDebrief(career, msgs) {
+    const t = this.state.traits || {};
+    const order = this.sorted(t);
+    const turns = msgs.filter(m => m.role === 'u').length;
+    if (turns === 0) return {body:'You left before the day tested you, so I have nothing to read yet. Run it again when you have ten minutes — the useful part starts at the second decision.', delta:0};
+    const shallow = turns <= 2;
+    const delta = shallow ? 1 : 3;
+    return {body:'You stayed with it for ' + turns + ' ' + (turns === 1 ? 'decision' : 'decisions') + ', and the pattern was consistent: you named the problem before you tried to solve it. That is your ' + T[order[0]] + ' doing the work, and it is the part of ' + career.title + ' nobody can teach a hire. Where the role will tax you is the pace — the day never lets you finish a thought, and your ' + T[order[15]] + ' reading suggests that will cost you more energy than the work itself.' + (shallow ? ' Run a longer day when you have time; I only saw the opening.' : ' Nothing here changes my read that this is a real option for you.'), delta};
   }
 
   sendChatText = async (text) => {
@@ -706,14 +752,14 @@ class Component extends DCLogic {
     const sys = 'You are Vokate, a career advocate for someone in their twenties. Warm, plain language, no jargon, no bullet lists unless asked, 3-5 sentences. You have their behavioural trait profile from a 14-scenario assessment based on the O*NET work styles data: ' + this.profileSummary() + '. Their top career matches: ' + this.ranked().slice(0,4).map(r => r.c.title + ' ' + r.fit + '%').join(', ') + '. Traits are probabilistic signals, not verdicts (the underlying model is about 43% accurate at predicting industry, 3.35x baseline) - be honest about that when it matters. Advocate for them: name the strength behind the advice. Never invent job statistics.';
     const hist = chat.slice(-8).map(m => ({role: m.role === 'u' ? 'user' : 'assistant', content: m.text}));
     const reply = await this.ask(hist, sys);
-    this.setState(s => ({chat: s.chat.concat([{role:'a', text: reply || 'I lost that connection for a second. Ask me again and I will pick it up.'}]), chatBusy:false}));
+    this.setState(s => ({chat: s.chat.concat([{role:'a', text: reply || this.scriptChat(text)}]), chatBusy:false}));
   };
 
   startSim = async (career) => {
     this.setState({tab:'sim', openId:null, sim:career, simMsgs:[], simInput:'', simBusy:true});
     const sys = this.simSystem(career);
     const reply = await this.ask([{role:'user', content:'Start the day. Open with your first message to me.'}], sys);
-    this.setState({simMsgs:[{role:'a', text: reply || (career.manager.split(',')[0] + ': Morning. Grab a coffee, we have got a messy one today. Can you take the first look?')}], simBusy:false});
+    this.setState({simMsgs:[{role:'a', text: reply || this.scriptSim(career, 0)}], simBusy:false});
   };
 
   simSystem(c) {
@@ -727,7 +773,7 @@ class Component extends DCLogic {
     this.setState({simMsgs:msgs, simInput:'', simBusy:true});
     const hist = msgs.map(m => ({role: m.role === 'u' ? 'user' : 'assistant', content: m.text}));
     const reply = await this.ask(hist, this.simSystem(this.state.sim));
-    this.setState(s => ({simMsgs: s.simMsgs.concat([{role:'a', text: reply || 'Line dropped. Say that again?'}]), simBusy:false}));
+    this.setState(s => ({simMsgs: s.simMsgs.concat([{role:'a', text: reply || this.scriptSim(this.state.sim, msgs.filter(m => m.role === 'u').length)}]), simBusy:false}));
   };
 
   finishSim = async () => {
@@ -737,9 +783,10 @@ class Component extends DCLogic {
     const transcript = this.state.simMsgs.map(m => (m.role === 'u' ? 'THEM: ' : 'MANAGER: ') + m.text).join('\n');
     const sys = 'You are Vokate, a career advocate. You just watched this person roleplay a day as a ' + c.role + '. Their trait profile: ' + this.profileSummary() + '. Write a debrief of 4-6 sentences: what their choices showed, where the role would tax them, and whether it moved your read on the fit. Warm, plain, specific to what they actually said. End with a final line exactly in the form FIT: +4 or FIT: -3 (an integer between -6 and +6) reflecting how much this day should move their fit score for ' + c.title + '.';
     const out = await this.ask([{role:'user', content: transcript || 'They left almost immediately.'}], sys);
-    const text = out || 'You left before the day really tested you. Run it again when you have ten minutes.';
-    const m = text.match(/FIT:\s*([+-]?\d+)/);
-    const delta = m ? Math.max(-6, Math.min(6, parseInt(m[1], 10))) : 0;
+    const script = out ? null : this.scriptDebrief(c, this.state.simMsgs);
+    const text = out || script.body;
+    const m = out ? out.match(/FIT:\s*([+-]?\d+)/) : null;
+    const delta = m ? Math.max(-6, Math.min(6, parseInt(m[1], 10))) : (script ? script.delta : 0);
     const body = text.replace(/FIT:\s*[+-]?\d+/, '').trim();
     this.setState(s => ({
       sim:null, simBusy:false, simMsgs:[], tab:'chat',
